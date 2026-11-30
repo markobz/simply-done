@@ -8,11 +8,6 @@
     "userInterfaceStyle": "light",
     "scheme": "simplydone",
     "backgroundColor": "#FBF6EE",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FBF6EE"
-    },
     "ios": {
       "supportsTablet": true
     },
@@ -30,6 +25,15 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FBF6EE"
+        }
+      ],
       [
         "expo-camera",
         {
