@@ -8,6 +8,17 @@
     "userInterfaceStyle": "light",
     "scheme": "simplydone",
     "backgroundColor": "#FBF6EE",
+    "updates": {
+      "url": "https://u.expo.dev/a211a64e-f5b1-4e5a-a833-c532d836acf1"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a211a64e-f5b1-4e5a-a833-c532d836acf1"
+      }
+    },
     "ios": {
       "supportsTablet": true
     },
