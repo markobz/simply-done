@@ -47,7 +47,7 @@ jobs:
             echo "::notice::EXPO_TOKEN secret is not set. Add it in Settings > Secrets and variables > Actions to auto-publish to Expo Go."
             exit 0
           fi
-          npx eas-cli update --branch production --non-interactive --message "Build $GITHUB_SHA"
+          CI=1 npx eas-cli update --branch production --environment production --non-interactive --message "Build $GITHUB_SHA"
           echo "### Open in Expo Go" >> $GITHUB_STEP_SUMMARY
           echo 'On your phone, open this link with Expo Go installed:
 
