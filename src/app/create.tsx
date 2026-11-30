@@ -24,6 +24,7 @@ export default function CreateScreen() {
   const [recipientAddress, setRecipientAddress] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [docName, setDocName] = useState('');
   const [sharedFileUri, setSharedFileUri] = useState('');
 
   const defaultName = useCallback(() => {
@@ -54,7 +55,7 @@ export default function CreateScreen() {
         signoff: dict.create.signoff,
       });
       const meta = await saveDocument({
-        name: yourName ? `${templateName(template, dict)} · ${yourName.trim()}` : defaultName(),
+        name: docName.trim() || (yourName ? `${templateName(template, dict)} · ${yourName.trim()}` : defaultName()),
         category: 'letter',
         sourceUri: uri,
         pageCount: 1,
@@ -68,7 +69,7 @@ export default function CreateScreen() {
     } finally {
       setWorking(false);
     }
-  }, [template, yourName, yourAddress, recipient, recipientAddress, subject, message, dict, lang, defaultName, t]);
+  }, [docName, template, yourName, yourAddress, recipient, recipientAddress, subject, message, dict, lang, defaultName, t]);
 
   const share = useCallback(async () => {
     if (!sharedFileUri) return;
@@ -129,6 +130,7 @@ export default function CreateScreen() {
           <Field label={t('create.recipientAddress')} value={recipientAddress} onChangeText={setRecipientAddress} multiline />
           <Field label={t('create.subject')} value={subject} onChangeText={setSubject} />
           <Field label={t('create.message')} value={message} onChangeText={setMessage} placeholder={t('create.messageHint')} multiline />
+          <Field label={t('common.name')} value={docName} onChangeText={setDocName} placeholder={defaultName()} />
           {working ? (
             <View style={styles.working}>
               <ActivityIndicator size="large" color={colors.ink} />

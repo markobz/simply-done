@@ -215,13 +215,16 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   card: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '46%',
     borderRadius: radius.lg,
-    padding: spacing.md,
+    padding: spacing.md + 2,
     ...shadow.card,
   },
   cardWide: {
     width: '100%',
+    flexBasis: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,

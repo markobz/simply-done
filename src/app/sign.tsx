@@ -7,6 +7,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -44,6 +45,7 @@ export default function SignScreen() {
   const [relX, setRelX] = useState(0.5);
   const [relY, setRelY] = useState(0.75);
   const [sizeRatio, setSizeRatio] = useState(0.25);
+  const [docName, setDocName] = useState('');
   const [sharedFileUri, setSharedFileUri] = useState('');
   const [working, setWorking] = useState(false);
   const shotRef = useRef<ViewShotRef>(null);
@@ -118,7 +120,7 @@ export default function SignScreen() {
         widthRatio: sizeRatio,
       });
       const meta = await saveDocument({
-        name: `${t('sign.title')} · ${new Date().toLocaleDateString()}`,
+        name: docName.trim() || `${t('sign.title')} · ${new Date().toLocaleDateString()}`,
         category: 'signed',
         sourceUri: stamped.uri,
         pageCount: 1,
@@ -131,7 +133,7 @@ export default function SignScreen() {
     } finally {
       setWorking(false);
     }
-  }, [docUri, docIsPdf, paths.length, relX, relY, sizeRatio, signatureAspect, t]);
+  }, [docName, docUri, docIsPdf, paths.length, relX, relY, sizeRatio, signatureAspect, t]);
 
   const share = useCallback(async () => {
     if (!sharedFileUri) return;
@@ -290,6 +292,15 @@ export default function SignScreen() {
             </View>
           ) : (
             <View style={styles.bottom}>
+              <Text style={styles.nameLabel}>{t('common.name')}</Text>
+              <TextInput
+                style={styles.nameInput}
+                value={docName}
+                onChangeText={setDocName}
+                placeholder={`${t('sign.title')} · ${new Date().toLocaleDateString()}`}
+                placeholderTextColor={colors.inkSoft}
+                autoCorrect={false}
+              />
               {paths.length === 0 ? (
                 <BigButton label={t('sign.drawTitle')} onPress={() => setStage('draw')} />
               ) : (
@@ -395,6 +406,24 @@ const styles = StyleSheet.create({
   },
   bottom: {
     paddingBottom: spacing.lg,
+  },
+  nameLabel: {
+    fontSize: type.small,
+    fontWeight: '700',
+    color: colors.inkSoft,
+    marginBottom: spacing.xs + 2,
+    marginTop: spacing.sm,
+  },
+  nameInput: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: colors.peach,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 14,
+    fontSize: type.body,
+    color: colors.ink,
+    marginBottom: spacing.sm,
   },
   hint: {
     fontSize: type.small,

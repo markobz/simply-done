@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView } from 'expo-camera';
 import { router } from 'expo-router';
@@ -175,7 +175,16 @@ export default function ScanScreen() {
             </View>
           ) : (
             <View style={styles.bottom}>
-              <BigButton label={t('common.next')} onPress={() => void finish(result.pdfUri, result.pages)} />
+              <Text style={styles.nameLabel}>{t('common.name')}</Text>
+              <TextInput
+                style={styles.nameInput}
+                value={docName}
+                onChangeText={setDocName}
+                placeholder={t('scan.namePlaceholder')}
+                placeholderTextColor={colors.inkSoft}
+                autoCorrect={false}
+              />
+              <BigButton label={t('common.next')} onPress={() => void finish(result.pdfUri, result.pages)} style={{ marginTop: spacing.sm + 4 }} />
             </View>
           )}
         </View>
@@ -228,6 +237,22 @@ const styles = StyleSheet.create({
   },
   bottom: {
     paddingBottom: spacing.lg,
+  },
+  nameLabel: {
+    fontSize: type.small,
+    fontWeight: '700',
+    color: colors.inkSoft,
+    marginBottom: spacing.xs + 2,
+  },
+  nameInput: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: colors.blue,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 14,
+    fontSize: type.body,
+    color: colors.ink,
   },
   checkTitle: {
     fontSize: type.title - 2,
