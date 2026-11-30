@@ -159,6 +159,16 @@ EXPO_PUBLIC_BACKEND_URL=http://192.168.x.x:8787 npm start
 
 Check it works: open `http://<your-ip>:8787/health` in a browser.
 
+### Use it in Expo Go without a computer (EAS Update)
+
+One-time setup, about 5 minutes:
+
+1. Create a free account at [expo.dev](https://expo.dev/signup)
+2. Create an access token: [expo.dev/accounts/settings/access-tokens](https://expo.dev/accounts/settings/access-tokens) → **Create token**
+3. In this repo: **Settings → Secrets and variables → Actions → New repository secret**, name it `EXPO_TOKEN`, paste the token
+
+That's it. Every push to `main` now publishes the app to Expo's servers. The workflow run (repo **Actions** tab → *CI* → *Publish to Expo Go*) shows a link like `exp://u.expo.dev/<project-id>` — open it on your phone with Expo Go installed and the app launches. Update the code, push, and the same link serves the new version instantly.
+
 ### Quality checks
 ```bash
 npm run typecheck   # tsc --noEmit

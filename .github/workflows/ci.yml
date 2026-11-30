@@ -24,3 +24,45 @@ jobs:
 
       - name: Lint
         run: npx expo lint
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Publish to Expo Go
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::notice::EXPO_TOKEN secret is not set. Add it in Settings > Secrets and variables > Actions to auto-publish to Expo Go."
+            exit 0
+          fi
+          npx eas-cli init --non-interactive --slug simplydone || true
+          node -e "
+            const fs = require('fs');
+            const cfg = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+            const id = cfg.expo.extra && cfg.expo.extra.eas && cfg.expo.extra.eas.projectId;
+            if (!id) { console.error('No EAS project ID found after eas init'); process.exit(1); }
+            cfg.expo.updates = { url: 'https://u.expo.dev/' + id };
+            cfg.expo.runtimeVersion = { policy: 'appVersion' };
+            fs.writeFileSync('app.json', JSON.stringify(cfg, null, 2) + '\n');
+            console.log('Project ID: ' + id);
+          "
+          npx eas-cli update --branch production --non-interactive --message "Build $GITHUB_SHA"
+          echo "### Open in Expo Go" >> $GITHUB_STEP_SUMMARY
+          node -e "
+            const fs = require('fs');
+            const cfg = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+            const id = cfg.expo.extra.eas.projectId;
+            console.log('On your phone, open this link with Expo Go installed:\n\n\`exp://u.expo.dev/' + id + '\`\n');
+          " >> $GITHUB_STEP_SUMMARY
